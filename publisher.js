@@ -2,7 +2,7 @@
 
 import mqtt from "mqtt";
 
-const client = mqtt.connect("mqtt://localhost/1883");
+const client = mqtt.connect("mqtt://localhost:1883");
 
 client.on("connect", ()=> {
     console.log("Publisher - Sensor temperatura: Conectado!");
@@ -11,7 +11,7 @@ client.on("connect", ()=> {
 
     const t = setInterval( () => {
         let msg = `Temperatura de ${20 * i} Cº`;
-        client.publish("estufa/temp/ambiente", msg, {qos: 0});
+        client.publish("estufa/temp/ambiente", msg, {qos: 0, retain: true});
         console.log("`Publisher(Qos0) - sensorTemp enviou:", msg);
         i++;
 
@@ -19,6 +19,6 @@ client.on("connect", ()=> {
             clearInterval(t);
             client.end();
         }
-    }, 5000);
+    }, 1000);
 
 });
